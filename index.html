@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morseovka - Telegrafní Stanice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="telegraph-room">
+        <!-- Hlavní panel -->
+        <div class="telegraph-panel">
+            <div class="panel-header">
+                <h1 class="vintage-title">TELEGRAFNÍ STANICE</h1>
+                <p class="vintage-subtitle">Morseova abeceda - Převod zpráv</p>
+            </div>
+
+            <div class="telegraph-content">
+                <!-- Vstupní pole -->
+                <div class="telegraph-section input-section">
+                    <div class="section-frame">
+                        <div class="frame-header">VSTUPNÍ ZPRÁVA</div>
+                        <div class="frame-body">
+                            <label for="mainInput" class="label-telegraph">Zadejte zprávu:</label>
+                            <textarea 
+                                id="mainInput" 
+                                class="telegraph-input" 
+                                placeholder="Zadejte text nebo Morseovu abecedu..."
+                                rows="6"></textarea>
+                            
+                            <!-- Tlačítka pro šifrování/dešifrování -->
+                            <div class="button-group">
+                                <button 
+                                    onclick="convertToMorse()" 
+                                    class="telegraph-button encrypt-button">
+                                    ► ŠIFROVAT (na Morseovku)
+                                </button>
+                                <button 
+                                    onclick="convertToText()" 
+                                    class="telegraph-button decrypt-button">
+                                    ► DEŠIFROVAT (na text)
+                                </button>
+                            </div>
+
+                            <!-- Výstupní pole -->
+                            <div class="outputs-container">
+                                <div class="output-frame">
+                                    <div class="output-label">MORSEOVA ABECEDA:</div>
+                                    <div id="morseOutput" class="telegraph-output morse-output"></div>
+                                </div>
+                                <div class="output-frame">
+                                    <div class="output-label">BĚŽNÝ TEXT:</div>
+                                    <div id="textOutput" class="telegraph-output text-output"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tlačítko Clear -->
+            <div class="button-section">
+                <button onclick="clearAll()" class="telegraph-button clear-button">
+                    ✕ VYMAZAT VŠE
+                </button>
+            </div>
+
+        <!-- Dekorace - stolička a spoje -->
+        <div class="telegraph-decoration">
+            <div class="wire"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

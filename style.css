@@ -1,0 +1,414 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Courier New', 'Arial', monospace;
+    background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #333;
+}
+
+/* Telegrafní místnost */
+.telegraph-room {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* Hlavní panel telegrafní stanice */
+.telegraph-panel {
+    background: linear-gradient(180deg, #d4af37 0%, #c9a227 50%, #8b7a1a 100%);
+    border: 8px solid #5a4a2a;
+    border-radius: 15px;
+    box-shadow: 
+        0 0 30px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.5);
+    padding: 30px;
+    position: relative;
+}
+
+.telegraph-panel::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: radial-gradient(ellipse at top left, rgba(255, 255, 255, 0.1), transparent);
+    border-radius: 20px;
+    pointer-events: none;
+}
+
+/* Header */
+.panel-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #5a4a2a;
+}
+
+.vintage-title {
+    font-size: 2.8em;
+    font-weight: bold;
+    letter-spacing: 4px;
+    color: #3d2817;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+    font-family: 'Arial Black', sans-serif;
+    margin-bottom: 10px;
+}
+
+.vintage-subtitle {
+    font-size: 1.1em;
+    color: #5a4a2a;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+/* Layout - jeden sloupec */
+.telegraph-content {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.telegraph-section {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+}
+
+.input-section {
+    width: 100%;
+}
+
+/* Rámečky sekce */
+.section-frame {
+    background: linear-gradient(180deg, #e8dcc0 0%, #d9cbb0 100%);
+    border: 4px solid #5a4a2a;
+    border-radius: 8px;
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+        0 4px 8px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.frame-header {
+    background: linear-gradient(180deg, #5a4a2a, #3d2817);
+    color: #d4af37;
+    padding: 10px 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 0.95em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    border-bottom: 2px solid #2a1810;
+}
+
+.frame-body {
+    padding: 20px;
+}
+
+/* Labely */
+.label-telegraph {
+    display: block;
+    margin-bottom: 8px;
+    color: #3d2817;
+    font-weight: bold;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Input textarey */
+.telegraph-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #5a4a2a;
+    border-radius: 4px;
+    background: #fff9f0;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95em;
+    resize: vertical;
+    margin-bottom: 15px;
+    color: #333;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.telegraph-input:focus {
+    outline: none;
+    border-color: #8b7a1a;
+    background: white;
+    box-shadow: 
+        inset 0 1px 3px rgba(0, 0, 0, 0.1),
+        0 0 8px rgba(139, 122, 26, 0.3);
+}
+
+/* Tlačítka */
+.telegraph-button {
+    padding: 12px 20px;
+    background: linear-gradient(180deg, #5a4a2a, #3d2817);
+    color: #d4af37;
+    border: 2px solid #2a1810;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.9em;
+    letter-spacing: 1px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    font-family: 'Courier New', monospace;
+}
+
+/* Skupina tlačítek */
+.button-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.encrypt-button,
+.decrypt-button {
+    width: 100%;
+    margin: 0;
+}
+
+/* Full-width tlačítka */
+.telegraph-button.clear-button {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.telegraph-button:hover {
+    background: linear-gradient(180deg, #6b5a3a, #4d3d27);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.telegraph-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Výstupní rámečky */
+.output-frame {
+    background: linear-gradient(180deg, #f5f0e8, #ebe6de);
+    border: 2px solid #5a4a2a;
+    border-radius: 4px;
+    padding: 10px;
+    margin-top: 0;
+}
+
+.output-label {
+    font-size: 0.8em;
+    color: #5a4a2a;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+/* Kontejner pro výstupní pole */
+.outputs-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.telegraph-output {
+    background: #fffdf7;
+    padding: 15px;
+    border: 1px solid #d4c4b4;
+    border-radius: 3px;
+    min-height: 80px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95em;
+    color: #3d2817;
+    word-wrap: break-word;
+    word-break: break-all;
+    line-height: 1.6;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.morse-output::before {
+    content: '';
+}
+
+.telegraph-output:empty::before {
+    content: '─ čekání na vstup ─';
+    color: #a89878;
+    font-style: italic;
+    opacity: 0.7;
+}
+
+/* Button Section */
+.button-section {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.clear-button {
+    max-width: 300px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, #c41e3a, #8b0000);
+    color: #fff;
+}
+
+.clear-button:hover {
+    background: linear-gradient(180deg, #d4293a, #9b1000);
+}
+
+/* Legenda */
+.telegraph-legend {
+    background: linear-gradient(180deg, #e8dcc0, #d9cbb0);
+    border: 3px solid #5a4a2a;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.legend-header {
+    background: linear-gradient(180deg, #5a4a2a, #3d2817);
+    color: #d4af37;
+    padding: 12px 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.legend-content {
+    padding: 15px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.legend-symbol {
+    background: linear-gradient(180deg, #5a4a2a, #3d2817);
+    color: #d4af37;
+    padding: 6px 10px;
+    border-radius: 3px;
+    font-weight: bold;
+    min-width: 50px;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+.legend-text {
+    color: #3d2817;
+    font-size: 0.9em;
+}
+
+/* Dekorace */
+.telegraph-decoration {
+    position: relative;
+    height: 30px;
+    margin-top: 20px;
+}
+
+.wire {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #5a4a2a, transparent);
+    border-top: 1px solid #3d2817;
+}
+
+/* Responzivní design */
+@media (max-width: 900px) {
+    .telegraph-content {
+        grid-template-columns: 1fr;
+    }
+
+    .legend-content {
+        grid-template-columns: 1fr;
+    }
+
+    .vintage-title {
+        font-size: 2em;
+    }
+
+    .telegraph-panel {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .telegraph-panel {
+        padding: 15px;
+        border-width: 5px;
+    }
+
+    .vintage-title {
+        font-size: 1.5em;
+        letter-spacing: 2px;
+    }
+
+    .vintage-subtitle {
+        font-size: 0.9em;
+    }
+
+    .telegraph-button {
+        font-size: 0.8em;
+        padding: 10px 15px;
+    }
+
+    .frame-header {
+        font-size: 0.85em;
+    }
+
+    .telegraph-input {
+        font-size: 0.85em;
+        padding: 10px;
+    }
+
+    .telegraph-output {
+        font-size: 0.85em;
+        min-height: 70px;
+    }
+
+    .legend-item {
+        gap: 8px;
+    }
+
+    .legend-symbol {
+        font-size: 0.8em;
+        padding: 5px 8px;
+        min-width: 45px;
+    }
+
+    .legend-text {
+        font-size: 0.8em;
+    }
+}
+
+/* Efekt starého papíru */
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.98; }
+}
+
+.telegraph-panel {
+    animation: flicker 4s infinite;
+}
